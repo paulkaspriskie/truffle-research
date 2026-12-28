@@ -19,7 +19,7 @@ export interface HistoricalPrice {
   volume: number;
 }
 
-interface Ratio {
+export interface Ratio {
   priceToEarningsRatioTTM: number;
   priceToBookRatioTTM: number;
   debtToEquityRatioTTM: number;
