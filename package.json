@@ -1,5 +1,5 @@
 {
-  "name": "forager",
+  "name": "truffle-research",
   "version": "0.1.0",
   "description": "",
   "workspaces": [
@@ -8,9 +8,9 @@
   "scripts": {
     "deploy:api": "wrangler deploy --config deploy/api/wrangler.toml",
     "deploy:web": "wrangler deploy --config deploy/web/wrangler.toml",
-    "build": "npm run build -w forager-web-app",
-    "start": "concurrently -k -n API,WEB \"cargo run --manifest-path ./Cargo.toml\" \"npm run dev --prefix apps/web\"",
-    "watch": "npm run build:watch -w forager-web-app"
+    "build": "npm run build -w forager-web",
+    "start": "concurrently -k -n API,WEB \"cargo run -p forager-api\" \"npm run dev --prefix apps/forager-web\"",
+    "watch": "npm run build:watch -w forager-web"
   },
   "repository": {
     "type": "git",

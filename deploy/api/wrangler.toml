@@ -7,7 +7,7 @@ class_name = "ForagerApi"
 scheduling_policy = "durable_object"
 
 [containers.images.base]
-dockerfile = "../../apps/api/Dockerfile"
+dockerfile = "../../apps/forager-api/Dockerfile"
 build_context = "../.."
 
 [[routes]]
