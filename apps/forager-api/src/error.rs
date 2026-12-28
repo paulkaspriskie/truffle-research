@@ -17,14 +17,16 @@ use std::sync::Arc;
 ///
 /// Each variant maps to one HTTP status (see [`IntoResponse`] below) and
 /// carries a fixed message from its `#[error(...)]` attribute. No variant
-/// holds upstream details, so nothing about the data provider (URLs, plan
-/// information, response bodies) can leak into a client response.
+/// holds upstream details, so nothing sensitive about the data provider (URLs,
+/// response bodies) can leak into a client response.
 ///
-/// | Variant     | Status | Meaning                                    |
-/// |-------------|--------|--------------------------------------------|
-/// | `BadSymbol` | `400`  | Ticker failed validation                   |
-/// | `NotFound`  | `404`  | Ticker is well-formed but FMP has no data  |
-/// | `Upstream`  | `502`  | Any other failure talking to FMP           |
+/// | Variant          | Status | Meaning                                    |
+/// |------------------|--------|--------------------------------------------|
+/// | `BadSymbol`      | `400`  | Ticker failed validation                   |
+/// | `BadQuery`       | `400`  | Search query failed validation             |
+/// | `PlanRestricted` | `402`  | FMP plan doesn't include the data          |
+/// | `NotFound`       | `404`  | Ticker is well-formed but FMP has no data  |
+/// | `Upstream`       | `502`  | Any other failure talking to FMP           |
 ///
 /// Handlers can use `?` on anything that converts into `AppError`, which
 /// today means `Arc<MarketDataError>` (the error type moka hands back from its
@@ -40,6 +42,13 @@ pub enum AppError {
     /// The search query is empty or exceeds the allowed length.
     #[error("invalid search query")]
     BadQuery,
+
+    /// The current FMP plan doesn't include the requested data.
+    ///
+    /// Common for foreign, OTC, and mutual fund listings, and for the
+    /// fundamentals of assets such as crypto.
+    #[error("not available on the current data plan")]
+    PlanRestricted,
 
     /// FMP has no data for a ticker that was otherwise well-formed.
     #[error("symbol not found")]
@@ -62,6 +71,8 @@ pub enum AppError {
 ///
 /// - [`MarketDataError::NotFound`] becomes [`AppError::NotFound`] and is not
 ///   logged, since it is an ordinary outcome for a mistyped ticker.
+/// - Status `402` becomes [`AppError::PlanRestricted`] and is not logged
+///   either, since it is expected for many listings that search returns.
 /// - Every other variant becomes [`AppError::Upstream`] and is logged at
 ///   `error` level with the full cause. This log line is the place to look
 ///   when a client reports a generic `502`.
@@ -69,6 +80,7 @@ impl From<Arc<MarketDataError>> for AppError {
     fn from(e: Arc<MarketDataError>) -> Self {
         match *e {
             MarketDataError::NotFound => AppError::NotFound,
+            MarketDataError::Status(402) => AppError::PlanRestricted,
             _ => {
                 tracing::error!(error = %e, "market data request failed");
                 AppError::Upstream
@@ -96,6 +108,7 @@ impl IntoResponse for AppError {
     fn into_response(self) -> Response {
         let status = match self {
             AppError::BadSymbol | AppError::BadQuery => StatusCode::BAD_REQUEST,
+            AppError::PlanRestricted => StatusCode::PAYMENT_REQUIRED,
             AppError::NotFound => StatusCode::NOT_FOUND,
             AppError::Upstream => StatusCode::BAD_GATEWAY,
         };
@@ -104,5 +117,22 @@ impl IntoResponse for AppError {
             Json(serde_json::json!({ "error": self.to_string() })),
         )
             .into_response()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_upstream_402_becomes_plan_restricted() {
+        let status = |code| {
+            AppError::from(Arc::new(MarketDataError::Status(code)))
+                .into_response()
+                .status()
+        };
+        assert_eq!(status(402), StatusCode::PAYMENT_REQUIRED);
+        assert_eq!(status(403), StatusCode::BAD_GATEWAY);
+        assert_eq!(status(429), StatusCode::BAD_GATEWAY);
     }
 }

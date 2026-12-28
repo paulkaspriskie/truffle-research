@@ -51,6 +51,12 @@ interface HistoricalData {
   averageVolume20Day: number | null;
 }
 
+// Many assets have no ratios or income statements: the API returns 404 for
+// ETFs and 402 for crypto, whose fundamentals our data plan doesn't include.
+function hasNoFundamentals(response: Response): boolean {
+  return response.status === 402 || response.status === 404;
+}
+
 export default function useAssetDetails(symbol: string | undefined) {
   const [quote, setQuote] = useState<Quote | null>(null);
   const [ratios, setRatios] = useState<Ratio[]>([]);
@@ -104,11 +110,18 @@ export default function useAssetDetails(symbol: string | undefined) {
           }),
         ]);
 
+        if (quoteResponse.status === 402 || historyResponse.status === 402) {
+          throw new Error(
+            "This asset isn't available on the current data plan.",
+          );
+        }
+
         if (
           !quoteResponse.ok ||
-          !ratiosResponse.ok ||
           !historyResponse.ok ||
-          !incomeStatementResponse.ok
+          (!ratiosResponse.ok && !hasNoFundamentals(ratiosResponse)) ||
+          (!incomeStatementResponse.ok &&
+            !hasNoFundamentals(incomeStatementResponse))
         ) {
           throw new Error("Failed to fetch asset details.");
         }
@@ -120,9 +133,13 @@ export default function useAssetDetails(symbol: string | undefined) {
           incomeStatementData,
         ] = await Promise.all([
           quoteResponse.json() as Promise<Quote>,
-          ratiosResponse.json() as Promise<Ratio[]>,
+          ratiosResponse.ok
+            ? (ratiosResponse.json() as Promise<Ratio[]>)
+            : [],
           historyResponse.json() as Promise<HistoricalData>,
-          incomeStatementResponse.json() as Promise<IncomeStatement[]>,
+          incomeStatementResponse.ok
+            ? (incomeStatementResponse.json() as Promise<IncomeStatement[]>)
+            : [],
         ]);
 
         setQuote(quoteData);

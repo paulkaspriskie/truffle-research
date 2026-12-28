@@ -33,7 +33,7 @@ export default function AssetDashboard() {
       {loading ? (
         <Loader size={70} centered={true} />
       ) : error ? (
-        <p>Error: {error}</p>
+        <p>{error}</p>
       ) : (
         <>
           <div className="forager-asset-dashboard__overview">
