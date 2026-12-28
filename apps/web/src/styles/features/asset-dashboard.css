@@ -11,6 +11,11 @@
     min-width: 0;
     flex-flow: column;
 
+    & > .mds-segmented-control {
+      align-self: flex-start;
+      margin-bottom: 1rem;
+    }
+
     &-quote {
       display: flex;
       flex-wrap: wrap;

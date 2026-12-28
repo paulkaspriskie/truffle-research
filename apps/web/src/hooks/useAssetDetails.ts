@@ -10,7 +10,7 @@ interface Quote {
   volume: number;
 }
 
-interface HistoricalPrice {
+export interface HistoricalPrice {
   date: string;
   open: number;
   high: number;

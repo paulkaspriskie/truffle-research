@@ -1,8 +1,8 @@
 
 import { useParams } from "react-router";
 import { Loader, PercentBar, PercentBarSegment } from "@moxie-design/react";
-import AssetChart from "./AssetChart.js";
 import IncomeStatementSection from "./IncomeStatementSection.js";
+import PriceChartSection from "./PriceChartSection.js";
 import useAssetDetails from "../../hooks/useAssetDetails.js";
 import {
   formatNumTwoDecimals,
@@ -52,7 +52,7 @@ export default function AssetDashboard() {
                 </div>
               </section>
             )}
-            {history.length > 0 && <AssetChart data={history} />}
+            {history.length > 0 && <PriceChartSection daily={history} />}
           </div>
 
           <div className="forager-asset-dashboard__details">

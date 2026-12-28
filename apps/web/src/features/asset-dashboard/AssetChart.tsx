@@ -5,15 +5,8 @@ import {
   type CandlestickData,
   type Time,
 } from "lightweight-charts";
-
-interface HistoricalPrice {
-  date: string;
-  open: number;
-  high: number;
-  low: number;
-  close: number;
-  volume: number;
-}
+import type { HistoricalPrice } from "../../hooks/useAssetDetails.js";
+import { isValidCandle } from "./candles.js";
 
 interface AssetChartProps {
   data: HistoricalPrice[];
@@ -29,18 +22,7 @@ export default function AssetChart({ data }: AssetChartProps) {
 
     // Filter out records containing invalid or null values.
     const candleData: CandlestickData<Time>[] = data
-      .filter((item) => {
-        return (
-          item.date &&
-          /^\d{4}-\d{2}-\d{2}$/.test(item.date) &&
-          [item.open, item.high, item.low, item.close].every(
-            (value) =>
-              value !== null &&
-              value !== undefined &&
-              Number.isFinite(Number(value)),
-          )
-        );
-      })
+      .filter(isValidCandle)
       .map((item) => ({
         time: item.date as Time,
         open: Number(item.open),
