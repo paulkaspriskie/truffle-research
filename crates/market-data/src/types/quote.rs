@@ -70,7 +70,9 @@ pub struct Quote {
     pub change_percentage: f64,
 
     /// Shares traded so far in the current session.
-    pub volume: u64,
+    ///
+    /// Not always a whole number: FMP sometimes reports fractional volume.
+    pub volume: f64,
 
     /// Lowest price of the current session.
     pub day_low: f64,
@@ -106,4 +108,27 @@ pub struct Quote {
     /// Outside market hours this can be hours old even for a freshly
     /// fetched quote, so display it rather than assuming the price is live.
     pub timestamp: i64,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn accepts_whole_and_fractional_volume() {
+        for volume in ["25455804", "25455804.8486"] {
+            let json = format!(
+                r#"{{
+                    "symbol": "F", "name": "Ford Motor Company", "price": 12.5,
+                    "change": 0.1, "changePercentage": 0.8, "volume": {volume},
+                    "dayLow": 12.0, "dayHigh": 13.0, "yearHigh": 14.0,
+                    "yearLow": 9.0, "marketCap": 50154812478,
+                    "priceAvg50": 12.1, "priceAvg200": 11.4, "exchange": "NYSE",
+                    "open": 12.4, "previousClose": 12.4, "timestamp": 1798488274
+                }}"#
+            );
+            let quote: Quote = serde_json::from_str(&json).unwrap();
+            assert_eq!(quote.volume, volume.parse::<f64>().unwrap());
+        }
+    }
 }

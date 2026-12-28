@@ -94,7 +94,7 @@ impl MarketService {
             let total_volume: f64 = recent
                 .iter()
                 .take(20)
-                .map(|candle| candle.volume as f64)
+                .map(|candle| candle.volume)
                 .sum();
 
             Some(total_volume / 20.0)

@@ -11,5 +11,6 @@ pub struct HistoricalPrice {
     pub high: f64,
     pub low: f64,
     pub close: f64,
-    pub volume: u64,
+    /// Not always a whole number: FMP sometimes reports fractional volume.
+    pub volume: f64,
 }
