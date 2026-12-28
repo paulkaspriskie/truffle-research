@@ -1,10 +1,10 @@
 import { useMemo, useState } from "react";
 import { useParams } from "react-router";
 import { Loader } from "@moxie-design/react";
-import AssetChart from "./AssetChart.js";
-import DetailsSection from "./DetailsSection.js";
-import QuoteSection from "./QuoteSection.js";
-import { toWeekly, type ChartInterval } from "./candles.js";
+import AssetChart from "./chart/AssetChart.js";
+import DetailsSection from "./details/DetailsSection.js";
+import QuoteSection from "./quote/QuoteSection.js";
+import { toWeekly, type ChartInterval } from "./chart/candles.js";
 import useAssetDetails from "../../hooks/useAssetDetails.js";
 
 export default function AssetDashboard() {

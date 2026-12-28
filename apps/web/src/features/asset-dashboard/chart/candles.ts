@@ -1,4 +1,4 @@
-import type { HistoricalPrice } from "../../hooks/useAssetDetails.js";
+import type { HistoricalPrice } from "../../../hooks/useAssetDetails.js";
 
 /** How much time each candle on the price chart covers. */
 export type ChartInterval = "daily" | "weekly";

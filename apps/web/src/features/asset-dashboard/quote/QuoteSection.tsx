@@ -1,7 +1,7 @@
 import { Segment, SegmentedControl } from "@moxie-design/react";
-import type { Quote } from "../../hooks/useAssetDetails.js";
-import { formatNumTwoDecimals, getNumberColorClass } from "../../utils/index.js";
-import type { ChartInterval } from "./candles.js";
+import type { Quote } from "../../../hooks/useAssetDetails.js";
+import { formatNumTwoDecimals, getNumberColorClass } from "../../../utils/index.js";
+import type { ChartInterval } from "../chart/candles.js";
 
 interface QuoteSectionProps {
   quote: Quote;

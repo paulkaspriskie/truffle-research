@@ -11,9 +11,9 @@ import {
   TableHeader,
   TableRow,
 } from "@moxie-design/react";
-import type { IncomeStatement } from "../../hooks/useAssetDetails.js";
-import useAnnualIncomeStatement from "../../hooks/useAnnualIncomeStatement.js";
-import { formatAbbreviateYear, formatCompactNumber } from "../../utils/index.js";
+import type { IncomeStatement } from "../../../hooks/useAssetDetails.js";
+import useAnnualIncomeStatement from "../../../hooks/useAnnualIncomeStatement.js";
+import { formatAbbreviateYear, formatCompactNumber } from "../../../utils/index.js";
 
 type Period = "quarterly" | "annual";
 

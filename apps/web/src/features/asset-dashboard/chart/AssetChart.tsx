@@ -5,7 +5,7 @@ import {
   type CandlestickData,
   type Time,
 } from "lightweight-charts";
-import type { HistoricalPrice } from "../../hooks/useAssetDetails.js";
+import type { HistoricalPrice } from "../../../hooks/useAssetDetails.js";
 import { isValidCandle } from "./candles.js";
 
 interface AssetChartProps {

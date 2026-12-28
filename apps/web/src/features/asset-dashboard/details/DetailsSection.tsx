@@ -3,8 +3,8 @@ import type {
   IncomeStatement,
   Quote,
   Ratio,
-} from "../../hooks/useAssetDetails.js";
-import { formatCompactNumber, formatNumTwoDecimals } from "../../utils/index.js";
+} from "../../../hooks/useAssetDetails.js";
+import { formatCompactNumber, formatNumTwoDecimals } from "../../../utils/index.js";
 import IncomeStatementSection from "./IncomeStatementSection.js";
 
 interface DetailsSectionProps {
