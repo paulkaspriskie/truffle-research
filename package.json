@@ -7,7 +7,7 @@
   ],
   "scripts": {
     "deploy:forager-api": "wrangler deploy --config deploy/forager-api/wrangler.toml",
-    "deploy:forager-web": "wrangler deploy --config deploy/forager-web/wrangler.toml",
+    "deploy:forager-web": "npm run build && wrangler deploy --config deploy/forager-web/wrangler.toml",
     "build": "npm run build -w forager-web",
     "start": "concurrently -k -n API,WEB \"cargo run -p forager-api\" \"npm run dev --prefix apps/forager-web\"",
     "watch": "npm run build:watch -w forager-web"

@@ -1,4 +1,5 @@
 import * as esbuild from "esbuild";
+import { rm } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { htmlPlugin } from "./plugins/html.js";
@@ -65,6 +66,8 @@ async function build() {
 
     console.log("Watching for changes...");
   } else {
+    // Dev builds share this folder and leave source maps behind.
+    await rm(outputDir, { recursive: true, force: true });
     await esbuild.build(options);
 
     console.log("Build complete.");
