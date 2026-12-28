@@ -1,13 +1,14 @@
-
+import { useMemo, useState } from "react";
 import { useParams } from "react-router";
 import { Loader, PercentBar, PercentBarSegment } from "@moxie-design/react";
+import AssetChart from "./AssetChart.js";
 import IncomeStatementSection from "./IncomeStatementSection.js";
-import PriceChartSection from "./PriceChartSection.js";
+import QuoteSection from "./QuoteSection.js";
+import { toWeekly, type ChartInterval } from "./candles.js";
 import useAssetDetails from "../../hooks/useAssetDetails.js";
 import {
   formatNumTwoDecimals,
   formatCompactNumber,
-  getNumberColorClass,
 } from "../../utils/index.js";
 
 export default function AssetDashboard() {
@@ -23,6 +24,14 @@ export default function AssetDashboard() {
     error,
   } = useAssetDetails(symbol);
 
+  const [chartInterval, setChartInterval] = useState<ChartInterval>("daily");
+
+  // AssetChart rebuilds the chart whenever its data changes identity.
+  const candles = useMemo(
+    () => (chartInterval === "weekly" ? toWeekly(history) : history),
+    [history, chartInterval],
+  );
+
   return (
     <main className="forager-app__main forager-asset-dashboard">
       {loading ? (
@@ -33,26 +42,13 @@ export default function AssetDashboard() {
         <>
           <div className="forager-asset-dashboard__overview">
             {quote && (
-              <section className="forager-asset-dashboard__overview-quote">
-                <img
-                  src={`https://financialmodelingprep.com/image-stock/${quote.symbol}.png`}
-                  alt={`${quote.symbol} logo`}
-                 />
-                <div>
-                  <h2>{`${quote.name} (${quote.symbol})`}</h2>
-                  <h3>
-                    ${formatNumTwoDecimals(quote.price)}
-                    <span className={getNumberColorClass(quote.change)}>
-                      {formatNumTwoDecimals(quote.change)}
-                    </span>
-                    <span className={getNumberColorClass(quote.changePercentage)}>
-                      {formatNumTwoDecimals(quote.changePercentage)}%
-                    </span>
-                  </h3>
-                </div>
-              </section>
+              <QuoteSection
+                quote={quote}
+                chartInterval={chartInterval}
+                onChartIntervalChange={setChartInterval}
+              />
             )}
-            {history.length > 0 && <PriceChartSection daily={history} />}
+            {candles.length > 0 && <AssetChart data={candles} />}
           </div>
 
           <div className="forager-asset-dashboard__details">

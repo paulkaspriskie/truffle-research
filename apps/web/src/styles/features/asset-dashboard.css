@@ -11,23 +11,19 @@
     min-width: 0;
     flex-flow: column;
 
-    & > .mds-segmented-control {
-      align-self: flex-start;
-      margin-bottom: 1rem;
-    }
-
     &-quote {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      height: 130px;
+      min-height: 130px;
 
       img {
         padding: 1rem 0;
         max-width: 80px;
       }
 
-      & > div {
+      &-info {
+        box-sizing: border-box;
         padding: 0 1.5rem;
         flex: 1;
         display: flex;
@@ -42,10 +38,16 @@
         }
       }
 
+      /* Leaves no room beside the name, so the chart toggle wraps below. */
+      @media (width < 600px) {
+        &-info { flex-basis: calc(100% - 80px); }
+        & > .mds-segmented-control { margin-bottom: 1rem; }
+      }
+
       @media (width < 400px) {
-        height: 100px;
+        min-height: 100px;
         & > img { max-width: 55px; }
-        & > div {
+        &-info {
           & > h2 { font-size: 20px; }
           & > h3 { font-size: 16px; }
         }

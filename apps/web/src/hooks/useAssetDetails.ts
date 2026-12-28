@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 
-interface Quote {
+export interface Quote {
   name: string;
   symbol: string;
   price: number;

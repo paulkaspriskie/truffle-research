@@ -1,5 +1,8 @@
 import type { HistoricalPrice } from "../../hooks/useAssetDetails.js";
 
+/** How much time each candle on the price chart covers. */
+export type ChartInterval = "daily" | "weekly";
+
 /** Whether a price record has a `YYYY-MM-DD` date and usable OHLC values. */
 export function isValidCandle(item: HistoricalPrice): boolean {
   return (
