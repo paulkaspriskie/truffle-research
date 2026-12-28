@@ -11,7 +11,7 @@ const rootDir = path.resolve(
   ".."
 );
 
-const outputDir = path.resolve(rootDir, "../..", "dist");
+const outputDir = path.resolve(rootDir, "../..", "dist/forager-web");
 
 const isWatchMode = process.argv.includes("--watch");
 const isServeMode = process.argv.includes("--serve");
