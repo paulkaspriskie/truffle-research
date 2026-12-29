@@ -16,9 +16,9 @@ All endpoints are `GET` requests. Locally, the API runs at
 | Endpoint | Description | Query parameters |
 | --- | --- | --- |
 | `/api/health` | Checks that the server is running. Returns plain text `ok`. | None |
-| `/api/search` | Finds assets by ticker or company name, best match first. | `query` (required, up to 64 bytes), `limit` (1–10, default 10) |
+| `/api/search` | Finds assets by ticker or company name, best match first. | `query` (required, up to 64 bytes), `limit` (1–10, default 10)<br/>Example: `?query=apple&limit=5` |
 | `/api/market/quote/:symbol` | Latest price, daily change, volume, and market cap. | None |
-| `/api/market/history/:symbol` | Daily price candles and the 20-day average volume. Covers about five years by default. | `from`, `to` (optional, `YYYY-MM-DD`) |
+| `/api/market/history/:symbol` | Daily price candles and the 20-day average volume. Covers about five years by default. | `from`, `to` (optional, `YYYY-MM-DD`)<br/>Example: `?from=2026-01-01` |
 | `/api/fundamentals/:symbol/ratios` | Trailing-twelve-month financial ratios. | None |
 | `/api/fundamentals/:symbol/income-statement` | Last five quarterly income statements, newest first. | None |
 | `/api/fundamentals/:symbol/income-statement/annual` | Last five annual income statements, newest first. | None |
